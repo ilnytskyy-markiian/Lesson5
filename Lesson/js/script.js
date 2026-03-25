@@ -1,220 +1,262 @@
-//замикання
+// function createNewSum(n) {
+//     return () => {
+//         console.log(10 * n);
+        
+//     }
+// }
+
+// const calc = createNewSum(2);
+
+// calc();
+
+//////////////////////////////////////////////////////////////////////
+
+// function createNewNumber(n) {
+//     return (num) => {
+//         return n + num
+//     };
+// }
+
+// const addFive = createNewNumber(5);
+
+// console.log(addFive(10));
+
+//////////////////////////////////////////////////////////////////////
 
 // function createUrl(domain) {
-//   return function (url) {
-//     return `https://${url}.${domain}`;
-//   };
+//     return (url) => {
+//         return `https://${url}.${domain}`;
+//     };
 // }
 
 // const comUrl = createUrl("com");
-// const comUa = createUrl("ua");
+// const uaUrl = createUrl("ua");
 
 // console.log(comUrl("google"));
 // console.log(comUrl("fb"));
 
-// console.log(comUa("google"));
-// console.log(comUa("fb"));
+// console.log(uaUrl("google"));
+// console.log(uaUrl("fb"));
 
-//_________________________//
-//_________________________//
-//this
+//////////////////////////////////////////////////////////////////////
 
 // function hello() {
-//   console.log("hello", this);
+//     console.log("Hello, ", this);
 // }
 
 // hello();
 
 // const user = {
-//   name: "Ivan",
-//   city: "Odesa",
-//   sayHello: hello,
+//     name: "Ivan",
+//     city: "Odessa",
+//     sayHello: hello
 // };
 
+// // const user = {
+// //     name: "Ivan",
+// //     city: "Odessa",
+// //     sayHello: () => { console.log("Hello, ", this); } // ВАЖЛИВО: Поверне посилання на Window
+// // };
+
 // user.sayHello();
-//-----
+
+//////////////////////////////////////////////////////////////////////
 
 // function abc() {
-//   console.log("В функції");
-//   console.log(this);
+//     console.log("В функції: ");
+    
+//     console.log(this);
 // }
 
 // abc();
 
-// document.querySelector("p").onclick = abc;
+// document.querySelector("p[id='hello']").addEventListener("click", abc);
+
+//////////////////////////////////////////////////////////////////////
 
 // function changeColor() {
-//   this.style.background = "green";
+//     console.log(this);
+//     this.style.background = "green";
 // }
 
-// // document.querySelector("div").onclick = changeColor;
+// document.querySelector(".helloDiv").addEventListener("click", changeColor);
+
+//////////////////////////////////////////////////////////////////////
+
+// function changeColor() {
+//     console.log(this);
+//     this.style.background = "green";
+// }
 
 // let user = document.querySelectorAll("div");
 
-// user.forEach(function (element) {
-//   element.onclick = changeColor;
+// user.forEach((element) => {
+//     element.onclick = changeColor;
 // });
 
-//-----------
+//////////////////////////////////////////////////////////////////////
 
 // const showList = () => {
-//   console.log(this);
+//     console.log(this);
 // };
 
 // showList();
 
 // const list = {
-//   names: ["Ann", "Olga", "Nata"],
-//   showList: showList,
+//     names: ["Ivan", "Ann"],
+//     showList: showList
 // };
 
 // list.showList();
 
-//========= bind
+//////////////////////////////////////////////////////////////////////
 
 // function hello() {
-//   console.log(this);
-// }
+//     console.log(this);
+// };
 
 // const user = {
-//   name: "Ivan",
-//   age: 30,
-//   hello: hello,
-//   sayHelloWindow: hello.bind(window),
-//   info: function (city) {
-//     console.log(`Name is ${this.name}`);
-//     console.log(`Age is ${this.age}`);
-//     console.log(`City is ${city}`);
-//   },
+//     name: "Ivan",
+//     age: 30,
+//     testKey: "testValue",
+//     hello: hello,
+//     sayHelloWindow: hello.bind(window),
+//     info: function(city) {
+//         console.log(`Name is ${this.name}`);
+//         console.log(`Name is ${this.age}`);
+//         console.log(`City is ${city}`);
+//     }
 // };
+
+// user.hello();
+// user.sayHelloWindow();
+// user.info("Kyiv");
 
 // const Ann = {
-//   name: "Anna",
-//   age: 23,
+//     name: "Anna",
+//     age: 23,
 // };
 
-// const Nata = {
-//   name: "Natalia",
-//   age: 50,
-// };
+// const Petya = {
+//     name: "Petya",
+//     age: 45,
+// }
 
-// user.info.bind(Ann)("Kyiv");
+// user.info.bind(Ann)("Zhytomyr");
 
-// const nataInfo = user.info.bind(Nata, "Odesa");
-// nataInfo();
+// const petyaInfo = user.info.bind(Petya, "Odessa");
+// petyaInfo();
 
-//========= call
+//////////////////////////////////////////////////////////////////////
 
 // const userInfo = {
-//   name: "name",
-//   age: 98,
-//   logInfo: function (job) {
-//     console.group(`${name} info:`);
-//     console.log(`Name is : ${this.name}`);
-//     console.log(`Age is : ${this.age}`);
-//     console.log(`Job is : ${job}`);
-//     console.groupEnd();
-//   },
+//     name: "name",
+//     age: 98,
+    // logInfo: function(job) {
+    //     console.group(`${name} info:`);
+    //     console.log(`Name is: ${this.name}`);
+    //     console.log(`Age is: ${this.age}`);
+    //     console.log(`job is: ${job}`);
+    //     console.groupEnd();
+    // }
 // };
 
 // const Vano = {
-//   name: "Ivan",
-//   age: 45,
-// };
+//     name: "Ivan",
+//     age: 45
+// }
 
 // userInfo.logInfo.call(Vano, "developer");
 
-//apply
+//////////////////////////////////////////////////////////////////////
 
 // const showUserInfo = {
-//   name: name,
-//   age: 87,
-//   logInfo: function (job, city) {
-//     console.group(`${name} info:`);
-//     console.log(`Name is : ${this.name}`);
-//     console.log(`Age is : ${this.age}`);
-//     console.log(`Job is : ${job}`);
-//     console.log(`City is : ${city}`);
-//     console.groupEnd();
-//   },
+//     name: name,
+//     age: 87,
+//     logInfo: function(job, city) {
+//         console.group(`${name} info:`);
+//         console.log(`Name is: ${this.name}`);
+//         console.log(`Age is: ${this.age}`);
+//         console.log(`job is: ${job}`);
+//         console.log(`CIty is: ${city}`);
+//         console.groupEnd();
+//     }
 // };
 
 // const Vano = {
-//   name: "Ivan",
-//   age: 45,
-// };
+//     name: "Ivan",
+//     age: 45
+// }
 
-// showUserInfo.logInfo.apply(Vano, ["developer", "Lviv"]);
+// showUserInfo.logInfo.apply(Vano, "developer", "Lviv");
 
-///////////////////////////////////
-///////////////////////////////////
+//////////////////////////////////////////////////////////////////////
 
-// const message = function (name, stars) {
-//   console.log(`${name}, Welcome to ${this.hotel}, stars ${stars}`);
-// };
+// const msg = function(name, stars) {
+//     console.log(`${name}, Weclome to ${this.hotel}, stars ${stars}`);
+// }
 
-// const Bukovel = { hotel: "Bukovel" };
+// const Bukovel = { hotel: "Bukovel"};
 // const Turist = { hotel: "Turist" };
 
-// message.call(Bukovel, "Ivan", "5");
-// message.call(Turist, "Ivan", "3");
+// msg.call(Bukovel, "Ivan", 5);
+// msg.call(Turist, "Ivan", 3);
 
-// message.apply(Bukovel, ["Ivan", "5"]);
-// message.apply(Turist, ["Ivan", "3"]);
+// msg.apply(Bukovel, ["Ivan", 5]);
+// msg.apply(Turist, ["Ivan", 3]);
 
-// message.bind(Bukovel, "Ivan", "5")();
-// message.bind(Turist, "Ivan", "3")();
+// msg.bind(Bukovel, "Ivan", 5)();
+// msg.bind(Turist, "Ivan", 3)();
 
-////////
+//////////////////////////////////////////////////////////////////////
 
 // const cart = {
-//   showItems() {
-//     console.log("В корзині: ", this.items);
-//   },
+//     showItems() {
+//         console.log("В корзині: " + this.items);
+//     }
 // };
 
 // const woman = {
-//   items: ["Сукня, туфлі"],
+//     items: ["Сукня, туфлі"],
 // };
 
-// const man = {
-//   items: ["Костюм, рубашка"],
+// const men = {
+//     items: "Костюм, рубашка",
 // };
 
 // const child = {
-//   items: ["майка, шорти"],
+//     items: "майка, шорти",
 // };
 
-// document
-//   .querySelector("#wom")
-//   .addEventListener("click", cart.showItems.bind(woman));
 
-// document
-//   .querySelector("#man")
-//   .addEventListener("click", cart.showItems.bind(man));
+// const showWomanItems = cart.showItems.bind(woman);
+// const showMenItems = cart.showItems.bind(men);
+// const showChildItems = cart.showItems.bind(child);
 
-// document
-//   .querySelector("#kid")
-//   .addEventListener("click", cart.showItems.bind(child));
-// ////
+// const womBtn = document.querySelector("#wom");
+// const manBtn = document.querySelector("#man");
+// const kidBtn = document.querySelector("#kid");
+
+
+// womBtn.addEventListener("click", showWomanItems);
+// manBtn.addEventListener("click", showMenItems);
+// kidBtn.addEventListener("click", showChildItems);
+
+//////////////////////////////////////////////////////////////////////
 
 // const infoCar = {
-//   name: "BMW",
-//   model: "M7",
-//   color: "white",
-//   showInfo: function () {
-//     console.log(
-//       "Car: " + this.name + " model: " + this.model + " color: " + this.color
-//     );
-//   },
+//     name: "BMW",
+//     model: "M7",
+//     color: "white",
+//     showInfo: function() {
+//         console.log(`Car ${this.name}. Model: ${this.model}. Color: ${this.color}.`);
+//     }
 // };
 
-// car2 = {
-//   name: "Opel",
-//   model: "XXX",
-//   color: "red",
-// };
+// const car2 = {
+//     name: "Opel",
+//     model: "XXX",
+//     color: "red",
+// }
 
-// infoCar.showInfo.bind(car2)();
-// infoCar.showInfo.call(car2);
-// infoCar.showInfo.apply(car2);
+// infoCar.showInfo.apply(car2); 
